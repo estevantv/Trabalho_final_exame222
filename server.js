@@ -328,8 +328,8 @@ server.post("/Cadastro_pet", verificarUsuarioLogado, (req, res) => {
 
     if(nome && raca && idade){
         console.log("Dados recebidos:", req.body);
-        listapet.push(petinfo);
-        return res.redirect("/listapet");
+        Listapet.push(petinfo);
+        return res.redirect("/Listapet");
     } else {
         let conteudo = `<!DOCTYPE html>
 <html lang="en">
@@ -392,7 +392,7 @@ server.post("/Cadastro_pet", verificarUsuarioLogado, (req, res) => {
 server.get("/adotar", verificarUsuarioLogado, (req, res) => {
 
     const interessadosOptions = listainteressado.map(u => `<option value="${u.nome}">${u.nome}</option>`).join("");
-    const petsOptions = listapet.map(p => `<option value="${p.nome}">${p.nome} (${p.raca})</option>`).join("");
+    const petsOptions = Listapet.map(p => `<option value="${p.nome}">${p.nome} (${p.raca})</option>`).join("");
 
     let conteudo = `
     <!DOCTYPE html>
@@ -489,14 +489,14 @@ conteudo +=`
 }
 conteudo+=`</tbody>
                     </table>
-                    <a class="btn btn-secondary" href="/cadastrointeressado">Voltar</a>
+                    <a class="btn btn-secondary" href="/">Voltar</a>
                 </div>
             </body>
             <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
         </html>`; res.send(conteudo);});
 
 // Listar  pets
-server.get("/listapet", (req, res) => {
+server.get("/Listapet", (req, res) => {
    
     let conteudo=`<!DOCTYPE html>
         <html>
@@ -517,13 +517,13 @@ server.get("/listapet", (req, res) => {
                             </tr>
                         </thead>
                         <tbody>`
-                        for(let i=0;i<listapet.length;i++){
+                        for(let i=0;i<Listapet.length;i++){
 
 conteudo +=`
 <tr>
-<td>${listapet[i].nome}</td>
-<td>${listapet[i].raca}</td>
-<td>${listapet[i].idade}</td>
+<td>${Listapet[i].nome}</td>
+<td>${Listapet[i].raca}</td>
+<td>${Listapet[i].idade}</td>
 </tr>
 `;
 }
