@@ -1,0 +1,54 @@
+body{
+       background:
+        linear-gradient(
+            rgba(95, 74, 92, 0.322),
+            rgba(255, 236, 249, 0.418)
+        );
+          background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+}
+.top {
+    background:
+        rgb(123, 202, 255);
+    width: 100%;
+    text-align: center;
+    padding-bottom: 2%;
+}
+
+h1{
+    color: aliceblue;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.last-access{
+    color: rgb(146, 146, 146);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.box_botoes{
+    align-self: center;
+     margin: 0 auto;  
+     background-color: aliceblue;
+}
+.buttons .btn {
+    font-size: 200%;
+    padding: 15px 40px;
+    border-radius: 12px;
+    background-color: aliceblue;
+}
+button.btn.btn3,
+a.btn.btncustom {
+    background-color: #ffa8e5;
+    color: white ;
+}
+.btn-pink {
+    background-color: #ff9ad5;
+    color:#ff9ad5;
+    border:#ff9ad5;
+}
+
+.btn-pink:hover,
+.btn-pink:focus,
+.btn-pink:active {
+    background-color: #ff9ad5;
+    color: white;
+}
