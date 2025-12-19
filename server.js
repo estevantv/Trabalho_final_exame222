@@ -122,46 +122,39 @@ function verificarUsuarioLogado(req, res, proximo) {
 
 
 //menu
-server.get("/",verificarUsuarioLogado, (req, res) => {
-    
+server.get("/", verificarUsuarioLogado, (req, res) => {
+    const oldLastAccess = req.cookies.lastAccess;
+    res.cookie("lastAccess", new Date().toLocaleString(), { maxAge: 1000*60*60*24 });
+
     res.send(`<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
-      rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/css_menu.css">
 </head>
 <body>
-    <div class="top"><h1>Escolha uma opção</h1><br><br><br><br>
-     <p class="last-access">Último acesso: <span id="lastAccess"></span></p>
+    <div class="top">
+        <h1>Escolha uma opção</h1><br><br><br><br>
+        <p class="last-access">Último acesso: <span id="lastAccess">${oldLastAccess || "Primeiro acesso"}</span></p>
     </div>
- <div class="buttons text-center mt-5">
+    <div class="buttons text-center mt-5">
         <a href="/Cadastro_interessado" type="button" class="btn btn-outline-primary mx-3">Cadastro da pessoa</a>
-<a href="/Cadastro_pet" class="btn btn-pink mx-3"> Cadastro do pet</a>
+        <a href="/Cadastro_pet" class="btn btn-pink mx-3"> Cadastro do pet</a>
     </div>
     <br><br>
     <div class="text-center mt-4">
-    <a href="/adotar" class="btn btncustom btn-lg">
-        Adotar!
-    </a>
-</div>
+        <a href="/adotar" class="btn btncustom btn-lg">Adotar!</a>
+    </div>
     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
     <div style="padding-left: 48%">
-    <a href="/logout" class="btn btn-outline-danger"">Logout</button></div>
-
-    <script>
-    const lastAccess = document.cookie.split('; ').find(row => row.startsWith('lastAccess='))?.split('=')[1];
-    if (lastAccess) {
-        document.getElementById('lastAccess').textContent = lastAccess;
-    }
-</script>
+        <a href="/logout" class="btn btn-outline-danger">Logout</a>
+    </div>
 </body>
 </html>`);
 });
-
 
 server.get("/Cadastro_interessado", (req, res) => {
     res.send(`
@@ -529,7 +522,7 @@ conteudo +=`
 }
 conteudo+=` </tbody>
                     </table>
-                    <a class="btn btn-secondary" href="/Cadastro_pet">Voltar</a>
+                    <a class="btn btn-secondary" href="/">Voltar</a>
                 </div>
             </body>
             <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
@@ -571,7 +564,7 @@ conteudo +=`
 }
 conteudo+=` </tbody>
                     </table>
-                    <a class="btn btn-secondary" href="/adotar">Voltar</a>
+                    <a class="btn btn-secondary" href="/">Voltar</a>
                 </div>
             </body>
             <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
